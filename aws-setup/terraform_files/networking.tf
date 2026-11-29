@@ -59,3 +59,8 @@ resource "aws_route_table_association" "privatert_sub_association" {
   route_table_id = aws_route_table.private_rt.id
   subnet_id      = aws_subnet.private_subnet.id
 }
+
+resource "aws_db_subnet_group" "db_subnet_group" {
+  subnet_ids = [aws_subnet.private_subnet.id]
+  name       = "db-subnet-group"
+}

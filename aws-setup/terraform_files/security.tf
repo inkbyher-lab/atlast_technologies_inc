@@ -24,7 +24,7 @@ resource "aws_network_acl" "acl" {
 }
 
 resource "aws_default_security_group" "default" {
-  vpc_id = aws_vpc.main.id
+  vpc_id = aws_vpc.mainvpc.id
   # no rules defined, to block all default traffic
 }
 
@@ -99,10 +99,10 @@ resource "aws_security_group" "db_sg" {
   description = "database security group, only allowing access by the website"
 
   ingress {
-    from_port      = 80
-    to_port        = 80
-    protocol       = "tcp"
-    security_group = aws_security_group.web_sg.id
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = aws_security_group.web_sg.id
   }
 
   egress {
@@ -158,14 +158,40 @@ data "aws_caller_identity" "current" {}
 # Enable Amazon Inspector
 resource "aws_inspector2_enabler" "vulnerability_inspector" {
   account_ids    = [data.aws_caller_identity.current.account_id]
-  resource_types = ["ECS", "ECR", "FARGATE"]
+  resource_types = ["EC2", "ECR", "FARGATE"]
 }
 
 resource "aws_cloudtrail" "api_trail" {
   name                          = "api-trail"
-  s3_bucket                     = "api-logs-bucket"
+  s3_bucket_name                = "api-logs-bucket"
   enable_logging                = true
   include_global_service_events = true
   is_multi_region_trail         = true
   enable_log_file_validation    = true
+}
+
+resource "random_password" "db_password" {
+  special = true
+  length  = 30
+}
+
+resource "aws_secretsmanager_secret" "db_secret" {
+  name                    = "production/credentials/db-password"
+  kms_key_id              = aws_kms_key.production_key.id
+  deletion_protection     = true
+  recovery_window_in_days = 7
+}
+
+resource "aws_secretsmanager_secret_version" "db_secret_password" {
+  secret_id = aws_secretsmanager_secret.db_secret.id
+
+  secret_string = jsonencode({
+    username = "admin"
+    password = random_password.db_password.result
+  })
+}
+
+resource "aws_kms_key" "production_key" {
+  deletion_window_in_days = 7
+  description             = "1 CMK (customer managed key) is enough for all encryption I need for this project"
 }

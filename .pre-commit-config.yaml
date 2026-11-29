@@ -1,0 +1,43 @@
+fail_fast: true
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ['--maxkb=2000000']
+      - id: check-merge-conflict
+      # - id: check-json
+      # - id: check-ast
+      - id: detect-private-key
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.109.5
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_tflint
+      # - id: infracost_breakdown
+      # - id: terraform_validate
+      # - id: terrascan # compliance and security scanner for IaC.
+      # - id: checkov # more thorough security scanning tool. trying it out.
+      #  args:
+       #   - --framework=terraform
+        #  - --soft-fail
+      # - id: terraform_trivy # third security tool to detect vulnerabilities, misconfigurations, and security issues.
+
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+
+  # - repo: https://github.com/gruntwork-io/pre-commit
+  # rev: v0.1.30
+   # hooks:
+      # - id: shellcheck
+
+# https://github.com/bridgecrewio/checkov: will learn more about this one. I do need it with pre-commit alongside github actions.

@@ -41,3 +41,5 @@ resource "aws_ecs_service" "web_service" {
     assign_public_ip = false
   }
 }
+
+# For now, Ephemeral storage will be enough alongside RDS for storage.
