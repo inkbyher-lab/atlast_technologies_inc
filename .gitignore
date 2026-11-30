@@ -2,7 +2,7 @@
 # Provider binaries & module cache
 **/.terraform/
 
-# State files (to never be commited)
+# State files
 *.tfstate
 *.tfstate.*
 
@@ -14,7 +14,7 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 
-# Override files (local-only)
+# Override files
 override.tf
 override.tf.json
 *_override.tf
@@ -30,12 +30,12 @@ terraform.rc
 # State lock info
 .terraform.tfstate.lock.info
 
-# --- Packer ---
+# Packer 
 packer_cache/
 *.pkrvars.hcl
 *.box
 
-# --- General files for extra safety.
+# General files for extra safety.
 .DS_Store
 *.log
 *.swp
