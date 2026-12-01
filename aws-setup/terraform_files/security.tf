@@ -20,7 +20,6 @@ resource "aws_network_acl" "acl" {
     cidr_block = "0.0.0.0/0"
   }
 
-
 }
 
 resource "aws_default_security_group" "default" {
@@ -102,14 +101,14 @@ resource "aws_security_group" "db_sg" {
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
-    security_groups = aws_security_group.web_sg.id
+    security_groups = [aws_security_group.web_sg.id]
   }
 
   egress {
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
-    security_groups = aws_security_group.web_sg.id
+    security_groups = [aws_security_group.web_sg.id]
   }
 }
 
@@ -158,7 +157,7 @@ data "aws_caller_identity" "current" {}
 # Enable Amazon Inspector
 resource "aws_inspector2_enabler" "vulnerability_inspector" {
   account_ids    = [data.aws_caller_identity.current.account_id]
-  resource_types = ["EC2", "ECR", "FARGATE"]
+  resource_types = ["EC2", "ECR", "LAMBDA"]
 }
 
 resource "aws_cloudtrail" "api_trail" {
