@@ -106,10 +106,10 @@ resource "aws_security_group" "db_sg" {
   }
 
   egress {
-    from_port      = 80
-    to_port        = 80
-    protocol       = "tcp"
-    security_group = aws_security_group.web_sg.id
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = aws_security_group.web_sg.id
   }
 }
 
@@ -178,7 +178,6 @@ resource "random_password" "db_password" {
 resource "aws_secretsmanager_secret" "db_secret" {
   name                    = "production/credentials/db-password"
   kms_key_id              = aws_kms_key.production_key.id
-  deletion_protection     = true
   recovery_window_in_days = 7
 }
 
