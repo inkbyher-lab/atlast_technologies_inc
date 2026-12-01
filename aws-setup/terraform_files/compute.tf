@@ -1,5 +1,10 @@
 resource "aws_ecs_cluster" "web_cluster" {
   name = "web-cluster"
+
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 resource "aws_ecs_task_definition" "web_task" {
@@ -16,6 +21,14 @@ resource "aws_ecs_task_definition" "web_task" {
       image     = "ubuntu:latest"
       memory    = 512
       cpu       = 256
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-group         = aws_cloudwatch_log_group.ecs_state_change_logs.name
+          awslogs-region        = "us-east-1"
+          awslogs-stream-prefix = "web-container"
+        }
+      }
       portMappings = [
         {
           containerPort = 80
@@ -25,6 +38,7 @@ resource "aws_ecs_task_definition" "web_task" {
     }
     ,
   ])
+
 }
 
 resource "aws_ecs_service" "web_service" {
