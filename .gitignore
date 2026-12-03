@@ -30,7 +30,7 @@ terraform.rc
 # State lock info
 .terraform.tfstate.lock.info
 
-# Packer 
+# Packer
 packer_cache/
 *.pkrvars.hcl
 *.box
@@ -40,3 +40,6 @@ packer_cache/
 *.log
 *.swp
 *~
+
+#architecture plans tracker
+.json
