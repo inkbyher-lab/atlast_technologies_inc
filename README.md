@@ -1,10 +1,9 @@
 ## Repository Structure
 - **`.github/workflows/`** — GitHub Actions CI/CD pipelines (lint, validate, plan, deploy).
-- **`terraform/environments/`** — Environment entrypoints (dev, staging, prod).
-- **`terraform/modules/`** — Reusable Terraform modules (network, compute, data, iam, etc.).
+- **`aws-setup/terraform_files/`** — Reusable Terraform modules (network, compute, iam, etc.).
 - **`.pre-commit-config.yaml`** — Local pre-commit hook definitions.
 - **`README.md`** — Project overview and setup notes.
-
+- **`.gitignore/`** — untracked file extensions for security purposes.
 ---
 
 # Atlas Technologies
