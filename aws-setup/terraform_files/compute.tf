@@ -13,6 +13,7 @@ resource "aws_ecs_task_definition" "web_task" {
   memory                   = "512"
   cpu                      = "256"
   requires_compatibilities = ["FARGATE"]
+  execution_role_arn       = aws_iam_role.ecs_task_execution.arn
 
   container_definitions = jsonencode([
     {
@@ -45,9 +46,8 @@ resource "aws_ecs_service" "web_service" {
   name            = "web-service"
   desired_count   = 2
   task_definition = aws_ecs_task_definition.web_task.id
-  # iam role necessary as we will be using a load balancer with ecs.  will be defined later.
-  cluster     = aws_ecs_cluster.web_cluster.id
-  launch_type = "FARGATE"
+  cluster         = aws_ecs_cluster.web_cluster.id
+  launch_type     = "FARGATE"
 
   network_configuration {
     security_groups  = [aws_security_group.web_sg.id]

@@ -82,7 +82,3 @@ resource "aws_cloudwatch_event_target" "ecs_state_change_target" {
   target_id = "ecs-container-logs"
   arn       = aws_cloudwatch_log_group.ecs_state_change_logs.arn
 }
-
-# Todo: Add IAM access for cloudwatch to collect logs and metrics from ecs tasks.
-# This will require creating an IAM role with the necessary permissions and attaching it to the ECS task definition.
-#The IAM role should have policies that allow it to write logs to CloudWatch Logs and publish metrics to CloudWatch Metrics.
