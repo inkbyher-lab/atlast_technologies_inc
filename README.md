@@ -24,13 +24,11 @@ The environment is structured into modular layers so services can evolve indepen
 
 | Layer | Purpose | Planned / Active Cloud Services |
 | :--- | :--- | :--- |
-| **Networking & Edge** | VPC/virtual networks, subnets, routing, DNS, ingress/load balancing | `[e.g., VPC, Subnets, NAT/IGW, ALB/API Gateway, DNS]` |
-| **Compute & Runtime** | Application hosting, containers, or serverless workloads | `[e.g., Kubernetes / ECS / Cloud Run / Functions]` |
-| **Data & Storage** | Persistent storage, relational/NoSQL databases, caching, messaging | `[e.g., Object Storage, Managed DB, Cache, Queue/PubSub]` |
+| **Networking & Edge** | VPC/virtual networks, subnets, routing, ingress/load balancing | `[e.g., VPC, Subnets, NAT/IGW, ALB ]` |
+| **Compute & Runtime** | Application hosting, containers, or serverless workloads | `[e.g., ECS Tasks/ Services/ clusters ]` |
+| **Data & Storage** | Persistent storage, relational database | `[e.g., Object Storage, Managed DB/RDS ]` |
 | **Identity & Security** | Least-privilege IAM, secrets management, encryption, network policies | `[e.g., IAM Roles/Policies, KMS, Secrets Manager]` |
 | **Observability** | Centralized logs, metrics, tracing, and alerting | `[e.g., Metrics, Log Aggregation, Tracing, Alerts]` |
-
-*(Update this table with your specific cloud provider—such as AWS, GCP, or Azure—and exact service names once finalized.)*
 
 ---
 
