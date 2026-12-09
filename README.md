@@ -1,3 +1,12 @@
+## Repository Structure
+- **`.github/workflows/`** — GitHub Actions CI/CD pipelines (lint, validate, plan, deploy).
+- **`terraform/environments/`** — Environment entrypoints (dev, staging, prod).
+- **`terraform/modules/`** — Reusable Terraform modules (network, compute, data, iam, etc.).
+- **`.pre-commit-config.yaml`** — Local pre-commit hook definitions.
+- **`README.md`** — Project overview and setup notes.
+
+---
+
 # Atlas Technologies
 
 An exploration and reference implementation of a fully end-to-end, cloud-native environment provisioned with **Terraform**, guarded locally with **pre-commit**, and automated via **GitHub Actions**.
@@ -29,13 +38,3 @@ The environment is structured into modular layers so services can evolve indepen
 | **Data & Storage** | Persistent storage, relational database | `[e.g., Object Storage, Managed DB/RDS ]` |
 | **Identity & Security** | Least-privilege IAM, secrets management, encryption, network policies | `[e.g., IAM Roles/Policies, KMS, Secrets Manager]` |
 | **Observability** | Centralized logs, metrics, tracing, and alerting | `[e.g., Metrics, Log Aggregation, Tracing, Alerts]` |
-
----
-
-## Repository Structure
-├── .github/
-│   └── workflows/          # GitHub Actions CI/CD pipelines (lint, validate, plan, deploy)
-├── terraform/
-│   └── modules/              # Reusable Terraform modules (network, compute, data, iam, etc.)
-├── .pre-commit-config.yaml   # Local pre-commit hook definitions
-└── README.md
