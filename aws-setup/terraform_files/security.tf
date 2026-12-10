@@ -151,15 +151,6 @@ resource "aws_wafv2_web_acl" "web_acl" {
   }
 }
 
-# get caller ID upon terraform apply instead of hardcoding.
-data "aws_caller_identity" "current" {}
-
-# Enable Amazon Inspector
-resource "aws_inspector2_enabler" "vulnerability_inspector" {
-  account_ids    = [data.aws_caller_identity.current.account_id]
-  resource_types = ["EC2", "ECR", "LAMBDA"]
-}
-
 resource "aws_cloudtrail" "api_trail" {
   name                          = "api-trail"
   s3_bucket_name                = "api-logs-bucket"
