@@ -8,7 +8,7 @@ resource "aws_network_acl" "acl" {
     to_port    = 65535
     cidr_block = "0.0.0.0/0"
     action     = "Allow"
-    protocol   = -1
+    protocol   = "tcp"
   }
 
   ingress {
@@ -30,6 +30,7 @@ resource "aws_default_security_group" "default" {
 resource "aws_security_group" "web_sg" {
   name        = "WEB-SG"
   description = "web security group, allowing HTTP and HTTPS"
+  vpc_id      = aws_vpc.mainvpc.id
 
   ingress {
     from_port   = 80
@@ -63,6 +64,7 @@ resource "aws_security_group" "web_sg" {
 resource "aws_security_group" "lb_sg" {
   name        = "ALB-SG"
   description = "load balancer security group, allowing HTTP and HTTPS "
+  vpc_id      = aws_vpc.mainvpc.id
 
   ingress {
     from_port   = 80
@@ -96,6 +98,7 @@ resource "aws_security_group" "lb_sg" {
 resource "aws_security_group" "db_sg" {
   name        = "DB-SG"
   description = "database security group, only allowing access by the website"
+  vpc_id      = aws_vpc.mainvpc.id
 
   ingress {
     from_port       = 80
@@ -153,7 +156,7 @@ resource "aws_wafv2_web_acl" "web_acl" {
 
 resource "aws_cloudtrail" "api_trail" {
   name                          = "api-trail"
-  s3_bucket_name                = "api-logs-bucket"
+  s3_bucket_name                = aws_s3_bucket.api_trail_logs.bucket
   enable_logging                = true
   include_global_service_events = true
   is_multi_region_trail         = true
@@ -166,9 +169,9 @@ resource "random_password" "db_password" {
 }
 
 resource "aws_secretsmanager_secret" "db_secret" {
-  name                    = "production/credentials/db-password"
+  name                    = "dev/credentials/database-password"
   kms_key_id              = aws_kms_key.production_key.id
-  recovery_window_in_days = 7
+  recovery_window_in_days = 0
 }
 
 resource "aws_secretsmanager_secret_version" "db_secret_password" {

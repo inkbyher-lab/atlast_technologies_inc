@@ -55,7 +55,7 @@ resource "aws_cloudfront_distribution" "minimal_distribution" {
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
     target_origin_id       = "s3"
-    cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88630e58f1" # CachingOptimized
+    cache_policy_id        = data.aws_cloudfront_cache_policy.cache_policy.id
     viewer_protocol_policy = "redirect-to-https"
   }
 
