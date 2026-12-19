@@ -1,7 +1,10 @@
-resource "aws_s3_bucket" "cloudfront_origin_bucket" {
-  bucket = "cloudfront-origin-bucket"
+resource "random_id" "bucket_suffix" {
+  byte_length = 4
 }
 
+resource "aws_s3_bucket" "cloudfront_origin_bucket" {
+  bucket = "cloudfront-origin-${random_id.bucket_suffix.hex}"
+}
 resource "aws_s3_bucket_public_access_block" "cfn_origin_acl" {
   bucket = aws_s3_bucket.cloudfront_origin_bucket.id
 
@@ -12,7 +15,7 @@ resource "aws_s3_bucket_public_access_block" "cfn_origin_acl" {
 }
 
 resource "aws_s3_bucket" "api_trail_logs" {
-  bucket = "api-logs-bucket"
+  bucket = "api-logs-${random_id.bucket_suffix.hex}"
 }
 
 resource "aws_s3_bucket_public_access_block" "api_trail_logs_acl" {
@@ -25,7 +28,7 @@ resource "aws_s3_bucket_public_access_block" "api_trail_logs_acl" {
 }
 
 resource "aws_s3_bucket" "lb_logs" {
-  bucket = "alb-logs-storage"
+  bucket = "alb-logs-${random_id.bucket_suffix.hex}"
 }
 resource "aws_s3_bucket_public_access_block" "lb_logs_acl" {
   bucket = aws_s3_bucket.lb_logs.id
@@ -53,6 +56,7 @@ resource "aws_db_instance" "db_instance" {
   password = aws_secretsmanager_secret_version.db_secret_password.secret_string
   #  manage_master_user_password = true # Ensure the password is managed by AWS Secrets Manager
   skip_final_snapshot    = true
+  db_subnet_group_name   = aws_db_subnet_group.db_subnet_group.name
   vpc_security_group_ids = [aws_subnet.private_subnet.id]
 
   deletion_protection = false
