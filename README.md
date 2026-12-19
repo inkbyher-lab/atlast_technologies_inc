@@ -37,3 +37,11 @@ The environment is structured into modular layers so services can evolve indepen
 | **Data & Storage** | Persistent storage, relational database | `[e.g., Object Storage, Managed DB/RDS ]` |
 | **Identity & Security** | Least-privilege IAM, secrets management, encryption, network policies | `[e.g., IAM Roles/Policies, KMS, Secrets Manager]` |
 | **Observability** | Centralized logs, metrics, tracing, and alerting | `[e.g., Metrics, Log Aggregation, Tracing, Alerts]` |
+
+## Lessons learned
+- mainly will come from deploying it. but also diagraming it.
+-
+
+## where I see this project going: (this will inform where we stat-farm: max db, compute, storage, cost, scaling)
+- maybe housing my own code?
+- things i wanna add eventually or explore using it.
