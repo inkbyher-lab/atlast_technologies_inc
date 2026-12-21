@@ -13,7 +13,9 @@ resource "aws_budgets_budget" "cost_budget" {
     notification_type          = "ACTUAL"
     subscriber_email_addresses = ["munacopy@gmail.com"]
   }
-
+  tags = {
+    name = "costs"
+  }
 }
 
 resource "aws_budgets_budget" "usage_budget" {
@@ -30,5 +32,9 @@ resource "aws_budgets_budget" "usage_budget" {
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
     subscriber_email_addresses = ["munacopy@gmail.com"]
+  }
+
+  tags = {
+    name = "costs"
   }
 }

@@ -9,6 +9,10 @@ resource "aws_lb" "mainlb" {
     bucket  = aws_s3_bucket.lb_logs.id
     enabled = true
   }
+
+  tags = {
+    name = "compute"
+  }
 }
 
 resource "aws_lb_target_group" "target_group" {
@@ -23,6 +27,10 @@ resource "aws_lb_target_group" "target_group" {
     unhealthy_threshold = 2
     healthy_threshold   = 2
   }
+
+  tags = {
+    name = "compute"
+  }
 }
 
 resource "aws_lb_listener" "lb_listener" {
@@ -33,6 +41,10 @@ resource "aws_lb_listener" "lb_listener" {
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.target_group.arn
+  }
+
+  tags = {
+    name = "compute"
   }
 }
 
@@ -70,4 +82,8 @@ resource "aws_cloudfront_distribution" "minimal_distribution" {
   }
 
   enabled = true
+
+  tags = {
+    name = "network"
+  }
 }

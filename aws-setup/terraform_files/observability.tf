@@ -1,5 +1,9 @@
 resource "aws_sns_topic" "cloudwatch_alerts" {
   name = "cloudwatch-alerts"
+
+  tags = {
+    name = "observability"
+  }
 }
 
 resource "aws_sns_topic_subscription" "cloudwatch_alerts_email" {
@@ -27,6 +31,10 @@ resource "aws_cloudwatch_metric_alarm" "db_cpu_utilization_alarm" {
   dimensions = {
     dbinstanceidentifier = aws_db_instance.db_instance.id
   }
+
+  tags = {
+    name = "observability"
+  }
 }
 
 resource "aws_cloudwatch_metric_alarm" "ecs_cpu_utilization_alarm" {
@@ -43,6 +51,10 @@ resource "aws_cloudwatch_metric_alarm" "ecs_cpu_utilization_alarm" {
 
   dimensions = {
     ClusterName = aws_ecs_cluster.web_cluster.name
+  }
+
+  tags = {
+    name = "observability"
   }
 }
 
@@ -75,6 +87,10 @@ resource "aws_cloudwatch_event_rule" "ecs_state_change_rule" {
       "ECS Task State Change"
     ]
   })
+
+  tags = {
+    name = "observability"
+  }
 }
 
 resource "aws_cloudwatch_event_target" "ecs_state_change_target" {

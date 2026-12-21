@@ -5,6 +5,10 @@ resource "aws_ecs_cluster" "web_cluster" {
     name  = "containerInsights"
     value = "enabled"
   }
+
+  tags = {
+    name = "compute"
+  }
 }
 
 resource "aws_ecs_task_definition" "web_task" {
@@ -40,6 +44,9 @@ resource "aws_ecs_task_definition" "web_task" {
     ,
   ])
 
+  tags = {
+    name = "compute"
+  }
 }
 
 resource "aws_ecs_service" "web_service" {
@@ -53,6 +60,10 @@ resource "aws_ecs_service" "web_service" {
     security_groups  = [aws_security_group.web_sg.id]
     subnets          = [aws_subnet.private_subnet.id]
     assign_public_ip = false
+  }
+
+  tags = {
+    name = "compute"
   }
 }
 

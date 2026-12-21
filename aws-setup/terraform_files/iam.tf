@@ -16,6 +16,10 @@ data "aws_iam_policy_document" "vpc_flow_log_assume_role" {
 resource "aws_iam_role" "vpc_flow_log" {
   name               = "atlas-vpc-flow-log-role"
   assume_role_policy = data.aws_iam_policy_document.vpc_flow_log_assume_role.json
+
+  tags = {
+    name = "security"
+  }
 }
 
 data "aws_iam_policy_document" "vpc_flow_log_cloudwatch" {
@@ -64,6 +68,10 @@ data "aws_iam_policy_document" "ecs_task_assume_role" {
 resource "aws_iam_role" "ecs_task_execution" {
   name               = "atlas-ecs-task-execution-role"
   assume_role_policy = data.aws_iam_policy_document.ecs_task_assume_role.json
+
+  tags = {
+    name = "security"
+  }
 }
 
 resource "aws_iam_role_policy_attachment" "ecs_task_execution" {

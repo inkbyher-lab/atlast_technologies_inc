@@ -4,6 +4,10 @@ resource "random_id" "bucket_suffix" {
 
 resource "aws_s3_bucket" "cloudfront_origin_bucket" {
   bucket = "cloudfront-origin-${random_id.bucket_suffix.hex}"
+
+  tags = {
+    name = "storage"
+  }
 }
 resource "aws_s3_bucket_public_access_block" "cfn_origin_acl" {
   bucket = aws_s3_bucket.cloudfront_origin_bucket.id
@@ -16,6 +20,10 @@ resource "aws_s3_bucket_public_access_block" "cfn_origin_acl" {
 
 resource "aws_s3_bucket" "api_trail_logs" {
   bucket = "api-logs-${random_id.bucket_suffix.hex}"
+
+  tags = {
+    name = "storage"
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "api_trail_logs_acl" {
@@ -29,6 +37,10 @@ resource "aws_s3_bucket_public_access_block" "api_trail_logs_acl" {
 
 resource "aws_s3_bucket" "lb_logs" {
   bucket = "alb-logs-${random_id.bucket_suffix.hex}"
+
+  tags = {
+    name = "storage"
+  }
 }
 resource "aws_s3_bucket_public_access_block" "lb_logs_acl" {
   bucket = aws_s3_bucket.lb_logs.id
@@ -60,4 +72,8 @@ resource "aws_db_instance" "db_instance" {
   vpc_security_group_ids = [aws_subnet.private_subnet.id]
 
   deletion_protection = false
+
+  tags = {
+    name = "database"
+  }
 }
