@@ -1,0 +1,30 @@
+{
+    "checks we'll actually fix:": "we'll choose from the long list below. some are not applicable because we won't have stuff running for longer than we need for testing. and want smooth teardowns each time",
+    "checks we'll skip": [
+    "that the lb needs a deletion protection", 
+    "that the lb needs to drop http headers",
+"ensure alb protocol is https", "ensure cloudfront distribution has a default root object configured",
+"ensure cfn distro has access to logging enabled", "ensure cfn web distro has geo restriction enabled",
+"verify cfn distro viewer cert is using tls v1.2 or higher", "cfn distro should have waf enabled", 
+"cfn disto should have origin failover configured", "ecs containers are limited to read only access to root filesystems",
+"ensure aws db instances have deletion protection enabled", "db instance gets all minor upgrades automatically",
+"ensure rds instances have multi-AZ enabled as well as iam authentication enabled",
+"ensure enhanced monitoring is enabled for amazon rds instances", 
+"ensure all data stored in rds is securely encrypted at rest",
+"ensure no iam policies allows '*' as a statement's resource for restrictable actions",
+"ensure iam policies don't allow write access without constraints", 
+"ensure aws_azs data source pins zone identity so its result set doesn't silently expand when aws adds an AZ",
+"ensure all data stored in sns topic is encrypted", "ensure clouwatch log groups restain logs for atleast 1year",
+"ensure cloudwatch log group is encrypted by KMS", 
+"ensure every sg and rule has a description", "ensure no sg allow ingress from 0.0.0.0:0 to port 80",
+"ensure waf prevents message lookup in log4j2", "ensure cloudtrail defines an sns topic", "ensure cloudtrails logs are encrypted at rest",
+"ensure rotation for customer created CMK is enabled", "ensure s3 buckets have event notifications enabled",
+"ensure cfn distros have response headers policy attached", "ensure lb is using atleast TLS 1.2", 
+"ensure lb doesn't use http protocol", "ensure cfn distros use custom ssl cert", "ensure kms key policy is defined",
+"ensure public facing alb is protected by WAF", "ensure s3 buckets have a lifecycle configuration and are encrypted by kms by default and have cross-region replication enabled",
+"ensure s3 buckets have access logging enabled", "ensure secrets mangaer secrets have auto rotations",
+"ensure waf2 has logging config", "all data stored in s3 buckers have versioning enabled", "ensure cloudtrail trails are integrated with cloudwatch logs",
+"cfn attached wafv2 WebACL is configured with ARM for log4j vulnerability", "Ensure RDS instance with copy tags to snapshot is enabled",
+"ensure alb redirects http requests into https onces", "ensure securtiy groups are attached to another resource"]
+
+}
